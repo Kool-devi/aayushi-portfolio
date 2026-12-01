@@ -101,7 +101,7 @@ export default function PlaygroundMobile({ v }) {
             </div>
             <div style={{ position: "relative" }}>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", opacity: v.infoOp, transition: "opacity .25s" }}>
-                <h2 style={{ margin: "0", ...DISPLAY, fontSize: "30px", lineHeight: "1", letterSpacing: "-.055em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.cur.t}</h2>
+                <h2 style={{ margin: "0", ...DISPLAY, fontSize: (v.cur.t.length > 24 ? 23 : v.cur.t.length > 18 ? 26 : 30) + "px", lineHeight: "1", letterSpacing: "-.055em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.cur.t}</h2>
                 <p style={{ margin: "0", fontSize: "13.5px", lineHeight: "1.45", color: "#3C3C38", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.cur.d}</p>
               </div>
               {v.lost && (

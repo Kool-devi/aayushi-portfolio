@@ -13,7 +13,7 @@
 export const STATIONS = [
   { f: 88.6, t: 'Obsidian Ed-Tech', type: 'UI', y: '2025', tools: 'Figma', d: '', image: '', video: 'Videos/Playground/obsidian-edtech.mp4', videoSmall: 'Videos/Playground/obsidian-edtech-mobile.mp4', poster: 'Videos/Playground/obsidian-edtech.webp', fit: 'contain', bg: '#262626' },
   { f: 90.2, t: 'Tread Command', type: 'Motion', y: '2025', tools: 'After Effects', d: '', image: '', video: 'Videos/Playground/tread-command.mp4', videoSmall: 'Videos/Playground/tread-command-mobile.mp4', poster: 'Videos/Playground/tread-command.webp', fit: 'contain', bg: '#FFFFFF' },
-  { f: 91.7, t: 'Coffee cart identity', type: 'Branding', y: '2024', tools: 'Illustrator', d: 'A small identity for a neighbourhood coffee cart.', image: '', video: '', poster: '' },
+  { f: 91.7, t: 'Salesmate Marketing Visuals', type: 'Branding', y: '2024', tools: 'Illustrator', d: '', image: '', video: 'Videos/Playground/salesmate-marketing.mp4', videoSmall: 'Videos/Playground/salesmate-marketing-mobile.mp4', poster: 'Videos/Playground/salesmate-marketing.webp' },
   { f: 93.4, t: 'Desk objects', type: '3D', y: '2024', tools: 'Spline', d: 'Soft 3D renders of everyday desk things.', image: '', video: '', poster: '' },
   { f: 95.1, t: 'Type study 01', type: 'Poster', y: '2023', tools: 'Figma', d: 'One word, one weekend, as many layouts as possible.', image: '', video: '', poster: '' },
   { f: 96.8, t: 'Plant care app', type: 'UI', y: '2023', tools: 'Figma · ProtoPie', d: 'A concept that turns watering reminders into a ritual.', image: '', video: '', poster: '' },
