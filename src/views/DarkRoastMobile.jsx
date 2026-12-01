@@ -21,9 +21,14 @@ export default function DarkRoastMobile({ v }) {
             <a href="index.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
               ← Back to home
             </a>
-            <button type="button" onClick={v.copyEmail} style={{ all: "unset", display: "block", alignSelf: "start", margin: "0", padding: "0", cursor: "pointer", textAlign: "right", fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "10.5px", lineHeight: "1.35", letterSpacing: ".02em", textTransform: "uppercase" }}>
-              {show(v.copyLabel)}
-            </button>
+            <span style={{ display: "flex", gap: "14px", alignItems: "baseline" }}>
+              <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+                Playground
+              </a>
+              <button type="button" onClick={v.copyEmail} style={{ all: "unset", display: "block", alignSelf: "start", margin: "0", padding: "0", cursor: "pointer", textAlign: "right", fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "10.5px", lineHeight: "1.35", letterSpacing: ".02em", textTransform: "uppercase" }}>
+                {show(v.copyLabel)}
+              </button>
+            </span>
           </div>
           {" "}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>

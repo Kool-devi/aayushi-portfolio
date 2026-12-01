@@ -31,6 +31,9 @@ export default function HomeMobile({ v }) {
                 <a tabIndex={-1} href="#work" style={{ color: "transparent", textDecoration: "none" }}>
                   Work
                 </a>
+                <a tabIndex={-1} href="playground.html" style={{ color: "transparent", textDecoration: "none" }}>
+                  Playground
+                </a>
                 <a tabIndex={-1} href="#about" style={{ color: "transparent", textDecoration: "none" }}>
                   About
                 </a>
@@ -251,6 +254,9 @@ export default function HomeMobile({ v }) {
               <div style={{ display: "flex", gap: "14px" }}>
                 <a href="#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>
                   Work
+                </a>
+                <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+                  Playground
                 </a>
                 <a href="#about" style={{ color: "#0B0B0B", textDecoration: "none" }}>
                   About

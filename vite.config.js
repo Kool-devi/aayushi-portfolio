@@ -8,7 +8,7 @@ import { extname, join, resolve } from 'node:path';
 // repository root, next to the media folders (Mockups/, Videos/, …) they load at runtime.
 const ROOT = resolve(import.meta.dirname);
 const SITE = resolve(ROOT, 'src/site');
-const PAGES = ['index', 'project-darkroast', 'project-delicut', 'project-attune', '404'];
+const PAGES = ['index', 'project-darkroast', 'project-delicut', 'project-attune', 'playground', '404'];
 
 const TYPES = {
   '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml',

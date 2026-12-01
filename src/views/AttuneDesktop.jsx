@@ -25,7 +25,7 @@ export default function AttuneDesktop({ v }) {
             Back to home
           </a>
           {" "}
-          <span style={{ gridColumn: "span 3" }}>
+          <span style={{ gridColumn: "span 2" }}>
             Case study 03 / 03
             <br />
             Attune AI
@@ -33,6 +33,10 @@ export default function AttuneDesktop({ v }) {
           {" "}
           <a href="index.html#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>
             Projects
+          </a>
+          {" "}
+          <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+            Playground
           </a>
           {" "}
           <a href="index.html#about" style={{ color: "#0B0B0B", textDecoration: "none" }}>

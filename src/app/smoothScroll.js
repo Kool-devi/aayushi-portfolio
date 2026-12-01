@@ -54,3 +54,11 @@ export function startSmoothScroll() {
   document.addEventListener('click', onAnchorClick);
   return lenis;
 }
+
+// Freezes page scrolling while a full-screen overlay is open (e.g. the Playground's full view).
+export function lockScroll(locked) {
+  document.documentElement.style.overflow = locked ? 'hidden' : '';
+  if (!lenis) return;
+  if (locked) lenis.stop();
+  else lenis.start();
+}

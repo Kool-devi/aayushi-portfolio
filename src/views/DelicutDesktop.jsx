@@ -20,7 +20,7 @@ export default function DelicutDesktop({ v }) {
             Back to home
           </a>
           {" "}
-          <span style={{ gridColumn: "span 3" }}>
+          <span style={{ gridColumn: "span 2" }}>
             Case study 01 / 03
             <br />
             Delicut
@@ -28,6 +28,10 @@ export default function DelicutDesktop({ v }) {
           {" "}
           <a href="index.html#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>
             Projects
+          </a>
+          {" "}
+          <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+            Playground
           </a>
           {" "}
           <a href="index.html#about" style={{ color: "#0B0B0B", textDecoration: "none" }}>

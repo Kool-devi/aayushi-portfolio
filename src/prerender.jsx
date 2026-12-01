@@ -7,12 +7,14 @@ import HomeDesktop from './pages/HomeDesktop.jsx';
 import DarkRoastDesktop from './pages/DarkRoastDesktop.jsx';
 import DelicutDesktop from './pages/DelicutDesktop.jsx';
 import AttuneDesktop from './pages/AttuneDesktop.jsx';
+import PlaygroundDesktop from './pages/PlaygroundDesktop.jsx';
 
 const PAGES = {
   index: HomeDesktop,
   'project-darkroast': DarkRoastDesktop,
   'project-delicut': DelicutDesktop,
   'project-attune': AttuneDesktop,
+  playground: PlaygroundDesktop,
 };
 
 export const pages = Object.keys(PAGES);

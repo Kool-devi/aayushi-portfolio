@@ -62,9 +62,15 @@ export default function HomeDesktop({ v }) {
           {" "}
           <div style={{ position: "absolute", left: "40px", right: "40px", top: "24px", display: "grid", gridTemplateColumns: "repeat(10, 1fr)", gap: "0 16px", fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "10.5px", lineHeight: "1.35", letterSpacing: ".02em", textTransform: "uppercase" }}>
             {" "}
-            <span style={{ gridColumn: "7" }}>
+            <span style={{ gridColumn: "6" }}>
               <a href="#work" style={{ color: "#0B0B0B", textDecoration: "none", border: "1px dashed #0B0B0B59", padding: "6px 8px", margin: "-7px -9px" }}>
                 Projects
+              </a>
+            </span>
+            {" "}
+            <span>
+              <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none", border: "1px dashed #0B0B0B59", padding: "6px 8px", margin: "-7px -9px" }}>
+                Playground
               </a>
             </span>
             {" "}
@@ -190,7 +196,7 @@ export default function HomeDesktop({ v }) {
               Product Designer
             </a>
             {" "}
-            <span style={{ gridColumn: "span 3" }}>
+            <span style={{ gridColumn: "span 2" }}>
               Currently
               <br />
               <span style={{ textTransform: "none" }}>
@@ -200,6 +206,10 @@ export default function HomeDesktop({ v }) {
             {" "}
             <a href="#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>
               Projects
+            </a>
+            {" "}
+            <a href="playground.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+              Playground
             </a>
             {" "}
             <a href="#about" style={{ color: "#0B0B0B", textDecoration: "none" }}>

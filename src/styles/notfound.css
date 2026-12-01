@@ -12,8 +12,8 @@ input::placeholder{color:#6E6E69}
 /* Phones: the design was drawn for desktop, so restack it for narrow screens. */
 @media (max-width: 760px) {
   .nf-screen { height: auto !important; min-height: 100svh !important; }
-  .nf-head { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 8px !important; }
-  .nf-head > :first-child, .nf-head > :nth-child(2) { grid-column: span 3 !important; }
+  .nf-head { grid-template-columns: repeat(4, auto) !important; justify-content: space-between; row-gap: 8px !important; }
+  .nf-head > :first-child, .nf-head > :nth-child(2) { grid-column: 1 / -1 !important; }
   .nf-pokes, .nf-cursor { display: none !important; }
   .nf-main {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
