@@ -70,7 +70,7 @@ export default function PlaygroundMobile({ v }) {
           {/* The screen */}
           <div style={{ position: "relative", flex: "1", minHeight: "150px", maxHeight: screenMax + "px", borderRadius: "20px", overflow: "hidden", background: "#0B0B0B" }}>
             <div style={{ position: "absolute", inset: "0", opacity: v.picOp, filter: `blur(${v.picBlur}) saturate(${v.picSat})`, transform: `scale(${v.picSc})`, transition: "opacity .25s, filter .25s, transform .4s" }}>
-              <StationMedia s={v.cur} compact />
+              <StationMedia s={v.cur} compact small />
             </div>
             <div className="pg-noise" style={{ position: "absolute", inset: "-20%", pointerEvents: "none", opacity: v.noiseOp, transition: "opacity .2s", mixBlendMode: "screen" }}></div>
             <div className="pg-lines" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px)", opacity: v.lineOp }}></div>
@@ -203,7 +203,7 @@ export default function PlaygroundMobile({ v }) {
       {v.isOpen && (
         <div role="dialog" aria-modal="true" aria-label={v.cur.t} style={{ position: "fixed", inset: "0", zIndex: "50", display: "flex", flexDirection: "column", gap: "8px", padding: "calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom))", boxSizing: "border-box", background: "rgba(11,11,11,.92)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)" }}>
           <div style={{ position: "relative", flex: "1", minHeight: "0", borderRadius: "20px", overflow: "hidden", background: "#0B0B0B" }}>
-            <StationMedia s={v.cur} fit="contain" />
+            <StationMedia s={v.cur} fit="contain" small />
           </div>
           <div style={{ borderRadius: "20px", background: "#FCEB3F", padding: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -215,7 +215,7 @@ export default function PlaygroundMobile({ v }) {
               {` · ${v.cur.type} · ${v.cur.y}`}
             </span>
             <h2 style={{ margin: "0", ...DISPLAY, fontSize: "33px", lineHeight: ".95", letterSpacing: "-.055em" }}>{v.cur.t}</h2>
-            <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.45" }}>{v.cur.d}</p>
+            {v.cur.d && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.45" }}>{v.cur.d}</p>}
             <span style={{ fontSize: "13.5px", paddingTop: "10px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "4px" }}>
               <button type="button" onClick={v.seekPrev} style={{ all: "unset", cursor: "pointer", height: "50px", borderRadius: "999px", background: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "13.5px", fontWeight: "500" }}>← Prev</button>

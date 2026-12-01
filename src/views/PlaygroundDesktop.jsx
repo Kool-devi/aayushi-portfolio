@@ -233,7 +233,7 @@ function FullView({ v }) {
             {` · ${v.cur.type} · ${v.cur.y}`}
           </span>
           <h2 style={{ margin: "0", ...DISPLAY, fontSize: "48px", lineHeight: ".95", letterSpacing: "-.055em" }}>{v.cur.t}</h2>
-          <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.5" }}>{v.cur.d}</p>
+          {v.cur.d && <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.5" }}>{v.cur.d}</p>}
           <span style={{ fontSize: "14px", paddingTop: "14px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>
           <div style={{ marginTop: "auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
             <button type="button" onClick={v.seekPrev} className="pg-h-ink" style={{ all: "unset", cursor: "pointer", height: "52px", borderRadius: "999px", background: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "500" }}>← Prev station</button>

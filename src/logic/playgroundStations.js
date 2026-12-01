@@ -3,12 +3,15 @@
 //
 // Media for each station: set ONE of these, or leave both empty to show a placeholder.
 //   image: a still, e.g. 'Mockups/Playground/music-player.webp'   (about 1920×1440, cropped to fill)
-//   video: a silent MP4, e.g. 'Videos/Playground/music-player.mp4' (H.264, about 1920×1440)
-//          poster: optional still shown while the video loads
+//   video: a silent MP4, e.g. 'Videos/Playground/music-player.mp4' (H.264, about 1600px wide)
+//          videoSmall: optional smaller copy for phones (about 960px wide)
+//          poster: a still shown while the video loads, also used as the line-up thumbnail
+//   fit: 'contain' shows the whole visual instead of cropping it to fill the screen; set bg to
+//        the visual's own edge colour so the leftover space blends in (e.g. fit: 'contain', bg: '#262626')
 // Paths are relative to the site root, like the case studies' Mockups/ and Videos/ folders.
 // `f` is the station's frequency; keep them at least ~1.4 apart so the dial can tell them apart.
 export const STATIONS = [
-  { f: 88.6, t: 'Music player', type: 'UI', y: '2025', tools: 'Figma', d: 'A daily UI study on tactile controls and album‑led colour.', image: '', video: '', poster: '' },
+  { f: 88.6, t: 'Obsidian Ed-Tech', type: 'UI', y: '2025', tools: 'Figma', d: '', image: '', video: 'Videos/Playground/obsidian-edtech.mp4', videoSmall: 'Videos/Playground/obsidian-edtech-mobile.mp4', poster: 'Videos/Playground/obsidian-edtech.webp', fit: 'contain', bg: '#262626' },
   { f: 90.2, t: 'Loading states', type: 'Motion', y: '2025', tools: 'After Effects', d: 'Five ways to make waiting feel shorter.', image: '', video: '', poster: '' },
   { f: 91.7, t: 'Coffee cart identity', type: 'Branding', y: '2024', tools: 'Illustrator', d: 'A small identity for a neighbourhood coffee cart.', image: '', video: '', poster: '' },
   { f: 93.4, t: 'Desk objects', type: '3D', y: '2024', tools: 'Spline', d: 'Soft 3D renders of everyday desk things.', image: '', video: '', poster: '' },

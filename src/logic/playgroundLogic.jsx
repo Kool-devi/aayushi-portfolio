@@ -13,7 +13,8 @@ const pct = (f) => ((f - F_MIN) / (F_MAX - F_MIN) * 100) + '%';
 const clampF = (f) => Math.max(F_MIN, Math.min(F_MAX, f));
 
 export default class PlaygroundLogic extends React.Component {
-  state = { f: F_MIN, target: 96.8, band: 'All', scan: false, open: false, copied: false };
+  // opens on the first station that has its visual ready (else mid-dial)
+  state = { f: F_MIN, target: (STATIONS.find((d) => d.video || d.image) || { f: 96.8 }).f, band: 'All', scan: false, open: false, copied: false };
   data = STATIONS;
 
   componentDidMount() {
@@ -146,7 +147,7 @@ export default class PlaygroundLogic extends React.Component {
     const sig = near.d ? Math.max(0, 1 - near.dist / 0.7) : 0;
     const locked = sig > 0.9;
     const idx = near.d ? D.indexOf(near.d) : 0;
-    const media = (d) => ({ video: d.video || '', poster: d.poster || '', image: d.video ? '' : d.image || '' });
+    const media = (d) => ({ video: d.video || '', videoSmall: d.videoSmall || '', poster: d.poster || '', image: d.video ? '' : d.image || '', fit: d.fit || '', bg: d.bg || '' });
     const cur = { ...D[idx], ...media(D[idx]), n: n2(idx), f: D[idx].f.toFixed(1), key: idx };
     const types = ['All', ...Array.from(new Set(D.map((d) => d.type)))];
     const ticks = [];

@@ -4,17 +4,22 @@ import React from 'react';
 
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' };
 
-export default function StationMedia({ s, fit = 'cover', thumb = false, bg = '#0B0B0B', compact = false }) {
+export default function StationMedia({ s, fit: fitProp, thumb = false, bg: bgProp, compact = false, small = false }) {
+  // a station can ask to be shown whole (fit: 'contain') on its own backdrop colour
+  const fit = fitProp || s.fit || 'cover';
+  const bg = s.bg || bgProp || '#0B0B0B';
   if (s.video) {
-    return thumb ? (
-      // a still of the first frame: no autoplay in the list
-      <video key={s.video} src={s.video + '#t=0.1'} poster={s.poster || undefined} muted playsInline preload="metadata" aria-hidden="true" style={{ ...fill, objectFit: 'cover', pointerEvents: 'none' }} />
-    ) : (
-      <video key={s.video} src={s.video} poster={s.poster || undefined} autoPlay muted loop playsInline preload="auto" aria-label={s.t} style={{ ...fill, objectFit: fit, background: bg }} />
-    );
+    // the list shows the poster still (a few KB) rather than loading the video itself
+    if (thumb) {
+      return s.poster
+        ? <img src={s.poster} alt="" loading="lazy" decoding="async" style={{ ...fill, objectFit: 'cover', pointerEvents: 'none' }} />
+        : <video key={s.video} src={s.video + '#t=0.1'} muted playsInline preload="metadata" aria-hidden="true" style={{ ...fill, objectFit: 'cover', pointerEvents: 'none' }} />;
+    }
+    const src = (small && s.videoSmall) || s.video; // phones get the lighter copy
+    return <video key={src} src={src} poster={s.poster || undefined} autoPlay muted loop playsInline preload="auto" aria-label={s.t} style={{ ...fill, objectFit: fit, background: bg }} />;
   }
   if (s.image) {
-    return <img key={s.image} src={s.image} alt={thumb ? '' : s.t} loading={thumb ? 'lazy' : undefined} decoding="async" style={{ ...fill, objectFit: thumb ? 'cover' : fit, pointerEvents: thumb ? 'none' : undefined }} />;
+    return <img key={s.image} src={s.image} alt={thumb ? '' : s.t} loading={thumb ? 'lazy' : undefined} decoding="async" style={{ ...fill, objectFit: thumb ? 'cover' : fit, background: thumb ? undefined : bg, pointerEvents: thumb ? 'none' : undefined }} />;
   }
   if (thumb) return null; // the list shows the frequency instead
   return (
