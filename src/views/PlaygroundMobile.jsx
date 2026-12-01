@@ -1,9 +1,12 @@
 // Playground page — mobile layout (388px design width, scaled like the other pages). Built from
 // the Claude Design "Playground FM" mobile board, using the live site's nav, section labels,
-// buttons and footer.
+// buttons and footer. The header, dial, screen, now-playing card and controls fit in the first
+// screen: the screen takes whatever height is left.
 import React from 'react';
 import StationMedia from '../components/StationMedia.jsx';
 import Eq from '../components/Eq.jsx';
+import useFold from '../components/useFold.js';
+import { Bands, Dial, OnAir } from '../components/PlaygroundParts.jsx';
 import '../styles/playground.css';
 
 const LABEL = { fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "10.5px", lineHeight: "1.35", letterSpacing: ".02em", textTransform: "uppercase" };
@@ -13,164 +16,132 @@ const ARROW_UR = <path d="M14 86 L84 16 M34 16 L84 16 L84 66" fill="none" stroke
 const TICKER = ['Playground FM', 'Twelve stations', 'No ads, just experiments', 'Curiosity over polish', 'Stay tuned'];
 
 export default function PlaygroundMobile({ v }) {
+  const fold = useFold(true);
+  const screenMax = Math.round((fold.width - 40) * 0.75); // never taller than 4:3
   return (
     <div style={{ background: "#EFEFEC", color: "#0B0B0B", fontFamily: "'Geist',sans-serif" }}>
-      {/* Site navigation (same as the case studies) */}
-      <div style={{ boxSizing: "border-box", background: "#FCEB3F", padding: `14px ${PAD} 0` }}>
-        <div style={{ height: "1px", background: "#0B0B0B" }}></div>
-        <nav aria-label="Site" style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "10px", ...LABEL }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
-            <a href="index.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>← Back to home</a>
-            <button type="button" onClick={v.copyEmail} style={{ all: "unset", display: "block", alignSelf: "start", margin: "0", padding: "0", cursor: "pointer", textAlign: "right", ...LABEL }}>
-              {v.copyLabel}
-            </button>
-          </div>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
-            <span>Playground · Side projects</span>
-            <span style={{ display: "flex", gap: "14px" }}>
-              <a href="index.html#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>Work</a>
-              <a href="resume.pdf" target="_blank" rel="noopener noreferrer" style={{ color: "#0B0B0B", textDecoration: "none" }}>
-                CV {"↗︎"}
-              </a>
-            </span>
-          </div>
-        </nav>
-      </div>
-
-      <header style={{ background: "#FCEB3F", padding: `0 ${PAD}` }}>
-        <div style={{ position: "relative", padding: "30px 0 22px", display: "flex", flexDirection: "column", gap: "14px" }}>
-          <svg viewBox="0 0 760 230" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: "36%", top: "22px", width: "66%", height: "76px", pointerEvents: "none", overflow: "visible" }}>
-            <ellipse cx="380" cy="115" rx="378" ry="100" fill="none" stroke="#0B0B0B" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="rotate(-5 380 115)"></ellipse>
-          </svg>
-          <h1 style={{ position: "relative", margin: "0", ...DISPLAY, fontSize: "58px", lineHeight: ".82", letterSpacing: "-.06em", whiteSpace: "nowrap" }}>
-            {"Playground "}
-            <span style={{ fontStyle: "italic" }}>FM</span>
-          </h1>
-          <p style={{ margin: "0", ...DISPLAY, fontSize: "19px", lineHeight: "1.12", letterSpacing: "-.035em", maxWidth: "24ch" }}>
-            {"Twelve side projects, each on its own frequency. "}
-            <span style={{ fontStyle: "italic" }}>Tune in.</span>
-          </p>
-          <div style={{ display: "flex", gap: "6px", flexWrap: "wrap", fontSize: "12px", fontWeight: "500" }}>
-            <span style={{ display: "flex", alignItems: "center", gap: "7px", padding: "7px 11px", borderRadius: "999px", background: "#0B0B0B", color: "#FFFFFF" }}>
-              <span className="pg-onair" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#E5322B" }}></span>
-              On air
-            </span>
-            <span style={{ padding: "7px 11px", borderRadius: "999px", background: "#FFFFFF" }}>Drag the red needle</span>
-            <span style={{ padding: "7px 11px", borderRadius: "999px", background: "#FFFFFF" }}>or tap Seek</span>
-          </div>
-        </div>
-      </header>
-
-      <section id="radio" aria-label="Playground radio" style={{ padding: `16px ${PAD} 0`, display: "flex", flexDirection: "column", gap: "12px" }}>
-        <div role="group" aria-label="Filter by band" style={{ display: "flex", alignItems: "center", gap: "4px", overflowX: "auto", scrollbarWidth: "none", margin: `0 -${PAD}`, padding: `0 ${PAD}` }}>
-          <span style={{ flex: "none", ...LABEL, color: "#6E6E69", marginRight: "6px" }}>Band</span>
-          {v.bands.map((b) => (
-            <button key={b.t} type="button" aria-pressed={b.on} onClick={b.onPick} style={{ all: "unset", cursor: "pointer", flex: "none", whiteSpace: "nowrap", height: "36px", padding: "0 13px", borderRadius: "999px", background: b.on ? "#0B0B0B" : "transparent", color: b.on ? "#FFFFFF" : "#0B0B0B", display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: "500", letterSpacing: "-.01em" }}>
-              {b.t}
-              <span style={{ fontSize: "10px", color: b.on ? "#FCEB3F" : "#E5322B" }}>{b.c}</span>
-            </button>
-          ))}
-        </div>
-        <div aria-hidden="true" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-          <span style={{ display: "flex", alignItems: "center", gap: "8px", height: "34px", padding: "0 13px", borderRadius: "999px", background: "#FFFFFF", fontSize: "12.5px", fontWeight: "500" }}>
-            <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
-            {v.statusShort}
-          </span>
-          <span style={{ display: "flex", alignItems: "center", height: "34px", padding: "0 13px", borderRadius: "999px", background: "#0B0B0B", color: "#FCEB3F", fontFamily: "'Geist Mono',monospace", fontSize: "12.5px" }}>{v.freqTxt} MHz</span>
-        </div>
-
-        {/* The screen */}
-        <div style={{ position: "relative", width: "100%", aspectRatio: "4 / 3", borderRadius: "20px", overflow: "hidden", background: "#0B0B0B" }}>
-          <div style={{ position: "absolute", inset: "0", opacity: v.picOp, filter: `blur(${v.picBlur}) saturate(${v.picSat})`, transform: `scale(${v.picSc})`, transition: "opacity .25s, filter .25s, transform .4s" }}>
-            <StationMedia s={v.cur} />
-          </div>
-          <div className="pg-noise" style={{ position: "absolute", inset: "-20%", pointerEvents: "none", opacity: v.noiseOp, transition: "opacity .2s", mixBlendMode: "screen" }}></div>
-          <div className="pg-lines" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px)", opacity: v.lineOp }}></div>
-          <div style={{ position: "absolute", left: "10px", right: "10px", top: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", pointerEvents: "none" }}>
-            <span aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", borderRadius: "999px", background: "rgba(255,255,255,.9)", ...LABEL, fontSize: "9.5px", letterSpacing: ".03em", maxWidth: "62%", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              <span style={{ flex: "none", width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
-              <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{v.statusTxt}</span>
-            </span>
-            <span style={{ padding: "7px 12px", borderRadius: "999px", background: "#0B0B0B", color: "#FCEB3F", fontFamily: "'Geist Mono',monospace", fontSize: "12px" }}>{v.freqTxt} MHz</span>
-          </div>
-          {v.locked && (
-            <button type="button" onClick={v.openCur} style={{ all: "unset", cursor: "zoom-in", position: "absolute", right: "12px", bottom: "12px", height: "44px", padding: "0 8px 0 18px", borderRadius: "999px", background: "#FCEB3F", color: "#0B0B0B", display: "flex", alignItems: "center", gap: "14px", fontSize: "13.5px", fontWeight: "500" }}>
-              {"Open full view "}
-              <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#0B0B0B", color: "#FCEB3F", display: "grid", placeItems: "center" }}>
-                <svg width="11" height="11" viewBox="0 0 100 100" style={{ display: "block" }}>{ARROW_UR}</svg>
-              </span>
-            </button>
-          )}
-        </div>
-
-        {/* Now playing */}
-        <div style={{ position: "relative", borderRadius: "20px", background: "#FFFFFF", padding: "18px 20px 20px", display: "flex", flexDirection: "column", gap: "10px", boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 30px 60px -32px rgba(0,0,0,.25)" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", paddingBottom: "10px", borderBottom: "1px solid #0B0B0B", ...LABEL }}>
-            <span style={{ minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-              <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
-              {` · ${v.cur.type} · ${v.cur.y}`}
-            </span>
-            <span aria-hidden="true" style={{ flex: "none", display: "flex", alignItems: "flex-end", gap: "3px", height: "14px" }}>
-              {v.bars.map((b, i) => <span key={i} style={{ width: "4px", height: b.h, background: b.c, transition: "background .2s" }}></span>)}
-            </span>
-          </div>
-          <div style={{ position: "relative" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "10px", opacity: v.infoOp, transition: "opacity .25s" }}>
-              <h2 style={{ margin: "0", ...DISPLAY, fontSize: "40px", lineHeight: ".92", letterSpacing: "-.06em", textWrap: "balance" }}>{v.cur.t}</h2>
-              <p style={{ margin: "0", fontSize: "14.5px", lineHeight: "1.5", color: "#3C3C38" }}>{v.cur.d}</p>
-              <span style={{ fontSize: "12.5px", color: "#6E6E69" }}>Made with {v.cur.tools}</span>
+      {/* First screen: nav, header, dial and radio */}
+      <div id="radio" style={{ minHeight: Math.round(fold.height) + "px", display: "flex", flexDirection: "column" }}>
+        {/* Site navigation (same as the case studies) */}
+        <div style={{ flex: "none", boxSizing: "border-box", background: "#FCEB3F", padding: `14px ${PAD} 0` }}>
+          <div style={{ height: "1px", background: "#0B0B0B" }}></div>
+          <nav aria-label="Site" style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "10px", ...LABEL }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
+              <a href="index.html" style={{ color: "#0B0B0B", textDecoration: "none" }}>← Back to home</a>
+              <button type="button" onClick={v.copyEmail} style={{ all: "unset", display: "block", alignSelf: "start", margin: "0", padding: "0", cursor: "pointer", textAlign: "right", ...LABEL }}>
+                {v.copyLabel}
+              </button>
             </div>
-            {v.lost && (
-              <span style={{ position: "absolute", left: "0", right: "0", bottom: "0", paddingTop: "12px", background: "#FFFFFF", ...DISPLAY, fontStyle: "italic", fontSize: "20px", lineHeight: "1.1", letterSpacing: "-.035em", color: "#6E6E69" }}>
-                …just static between ideas. Keep tuning.
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px" }}>
+              <span>Playground · Side projects</span>
+              <span style={{ display: "flex", gap: "14px" }}>
+                <a href="index.html#work" style={{ color: "#0B0B0B", textDecoration: "none" }}>Work</a>
+                <a href="resume.pdf" target="_blank" rel="noopener noreferrer" style={{ color: "#0B0B0B", textDecoration: "none" }}>
+                  CV {"↗︎"}
+                </a>
               </span>
+            </div>
+          </nav>
+        </div>
+
+        <header style={{ flex: "none", background: "#FCEB3F", padding: `0 ${PAD}` }}>
+          <div style={{ position: "relative", padding: "14px 0 14px", display: "flex", flexDirection: "column", gap: "10px" }}>
+            <svg viewBox="0 0 760 230" preserveAspectRatio="none" aria-hidden="true" style={{ position: "absolute", left: "38%", top: "8px", width: "60%", height: "58px", pointerEvents: "none", overflow: "visible" }}>
+              <ellipse cx="380" cy="115" rx="378" ry="100" fill="none" stroke="#0B0B0B" strokeWidth="1" vectorEffect="non-scaling-stroke" transform="rotate(-5 380 115)"></ellipse>
+            </svg>
+            <h1 style={{ position: "relative", margin: "0", ...DISPLAY, fontSize: "50px", lineHeight: ".82", letterSpacing: "-.06em", whiteSpace: "nowrap" }}>
+              {"Playground "}
+              <span style={{ fontStyle: "italic" }}>FM</span>
+            </h1>
+            <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "14px" }}>
+              <p style={{ margin: "0", ...DISPLAY, fontSize: "15.5px", lineHeight: "1.15", letterSpacing: "-.03em", maxWidth: "25ch" }}>
+                {"Twelve side projects, each on its own frequency. "}
+                <span style={{ fontStyle: "italic" }}>Tune in.</span>
+              </p>
+              <OnAir small />
+            </div>
+          </div>
+        </header>
+
+        <section aria-label="Playground radio" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px", padding: `10px ${PAD} 12px` }}>
+          {/* The dial: a tuning window set into the radio's front panel */}
+          <div style={{ flex: "none", padding: "6px", borderRadius: "999px", background: "#FFFFFF", boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 20px 40px -26px rgba(0,0,0,.25)" }}>
+            <Dial v={v} height={76} pad={22} rows={2} small />
+          </div>
+
+          {/* The screen */}
+          <div style={{ position: "relative", flex: "1", minHeight: "150px", maxHeight: screenMax + "px", borderRadius: "20px", overflow: "hidden", background: "#0B0B0B" }}>
+            <div style={{ position: "absolute", inset: "0", opacity: v.picOp, filter: `blur(${v.picBlur}) saturate(${v.picSat})`, transform: `scale(${v.picSc})`, transition: "opacity .25s, filter .25s, transform .4s" }}>
+              <StationMedia s={v.cur} compact />
+            </div>
+            <div className="pg-noise" style={{ position: "absolute", inset: "-20%", pointerEvents: "none", opacity: v.noiseOp, transition: "opacity .2s", mixBlendMode: "screen" }}></div>
+            <div className="pg-lines" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px)", opacity: v.lineOp }}></div>
+            <div style={{ position: "absolute", left: "10px", right: "10px", top: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", pointerEvents: "none" }}>
+              <span aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", borderRadius: "999px", background: "rgba(255,255,255,.9)", ...LABEL, fontSize: "9.5px", letterSpacing: ".03em", maxWidth: "62%", whiteSpace: "nowrap", overflow: "hidden" }}>
+                <span style={{ flex: "none", width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
+                <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{v.statusTxt}</span>
+              </span>
+              <span style={{ padding: "7px 12px", borderRadius: "999px", background: "#0B0B0B", color: "#FCEB3F", fontFamily: "'Geist Mono',monospace", fontSize: "12px" }}>{v.freqTxt} MHz</span>
+            </div>
+            {v.locked && (
+              <button type="button" onClick={v.openCur} style={{ all: "unset", cursor: "zoom-in", position: "absolute", right: "10px", bottom: "10px", height: "40px", padding: "0 6px 0 16px", borderRadius: "999px", background: "#FCEB3F", color: "#0B0B0B", display: "flex", alignItems: "center", gap: "12px", fontSize: "13px", fontWeight: "500" }}>
+                {"Open full view "}
+                <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#0B0B0B", color: "#FCEB3F", display: "grid", placeItems: "center" }}>
+                  <svg width="10" height="10" viewBox="0 0 100 100" style={{ display: "block" }}>{ARROW_UR}</svg>
+                </span>
+              </button>
             )}
           </div>
-        </div>
 
-        {/* Controls */}
-        <div style={{ display: "grid", gridTemplateColumns: "auto 1fr 1.3fr 1fr", gap: "6px", alignItems: "center", padding: "6px", borderRadius: "999px", background: "#FFFFFF" }}>
-          <div onPointerDown={v.onKnobDown} title="Drag to tune" aria-hidden="true" style={{ position: "relative", width: "44px", height: "44px", borderRadius: "50%", cursor: "grab", touchAction: "none", border: "1px solid #0B0B0B", boxSizing: "border-box", transform: `rotate(${v.knobRot})` }}>
-            <span style={{ position: "absolute", left: "50%", top: "5px", width: "7px", height: "7px", marginLeft: "-3.5px", borderRadius: "50%", background: "#E5322B" }}></span>
+          {/* Now playing */}
+          <div style={{ flex: "none", position: "relative", borderRadius: "20px", background: "#FFFFFF", padding: "12px 18px 14px", display: "flex", flexDirection: "column", gap: "8px", boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 30px 60px -32px rgba(0,0,0,.25)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", paddingBottom: "8px", borderBottom: "1px solid #0B0B0B", ...LABEL }}>
+              <span style={{ minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
+                {` · ${v.cur.type} · ${v.cur.y}`}
+              </span>
+              <span aria-hidden="true" style={{ flex: "none", display: "flex", alignItems: "flex-end", gap: "3px", height: "14px" }}>
+                {v.bars.map((b, i) => <span key={i} style={{ width: "4px", height: b.h, background: b.c, transition: "background .2s" }}></span>)}
+              </span>
+            </div>
+            <div style={{ position: "relative" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px", opacity: v.infoOp, transition: "opacity .25s" }}>
+                <h2 style={{ margin: "0", ...DISPLAY, fontSize: "30px", lineHeight: "1", letterSpacing: "-.055em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.cur.t}</h2>
+                <p style={{ margin: "0", fontSize: "13.5px", lineHeight: "1.45", color: "#3C3C38", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{v.cur.d}</p>
+              </div>
+              {v.lost && (
+                <span style={{ position: "absolute", left: "0", right: "0", bottom: "0", paddingTop: "10px", background: "#FFFFFF", ...DISPLAY, fontStyle: "italic", fontSize: "19px", lineHeight: "1.1", letterSpacing: "-.035em", color: "#6E6E69" }}>
+                  …just static between ideas. Keep tuning.
+                </span>
+              )}
+            </div>
           </div>
-          <button type="button" onClick={v.seekPrev} className="pg-press" style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: "#EFEFEC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>← Seek</button>
-          <button type="button" onClick={v.toggleScan} aria-pressed={v.scan} style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: v.scan ? "#0B0B0B" : "#FCEB3F", color: v.scan ? "#FCEB3F" : "#0B0B0B", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>
-            <Eq on={v.scan} h={12} />
-            {v.scanTxt}
-          </button>
-          <button type="button" onClick={v.seekNext} className="pg-press" style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: "#EFEFEC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>Seek →</button>
-        </div>
-      </section>
 
-      {/* The dial */}
-      <div style={{ marginTop: "12px", padding: `12px ${PAD} 10px`, background: "#FCEB3F" }}>
-        <div ref={v.bandRef} onPointerDown={v.onBandDown} onKeyDown={v.onDialKey} tabIndex={0} role="slider" aria-label="Tuning dial" aria-valuemin={88} aria-valuemax={108} aria-valuenow={v.f} aria-valuetext={v.dialText} style={{ position: "relative", height: "96px", cursor: "ew-resize", touchAction: "none", userSelect: "none" }}>
-          {v.stations.map((s) => (
-            <button key={s.n} type="button" tabIndex={-1} onClick={s.onTune} onPointerDown={s.stop} aria-label={`Tune to ${s.t}`} style={{ all: "unset", cursor: "pointer", position: "absolute", left: s.x, top: s.i % 2 ? "46px" : "24px", transform: "translateX(-50%)", height: "20px", minWidth: "24px", padding: "0 5px", boxSizing: "border-box", borderRadius: "999px", display: "grid", placeItems: "center", background: s.bg, color: s.fg, ...LABEL, fontSize: "9.5px", transition: "background .2s, color .2s" }}>
-              {s.n}
+          {/* Controls */}
+          <div style={{ flex: "none", display: "grid", gridTemplateColumns: "auto 1fr 1.3fr 1fr", gap: "6px", alignItems: "center", padding: "6px", borderRadius: "999px", background: "#FFFFFF" }}>
+            <div onPointerDown={v.onKnobDown} title="Drag to tune" aria-hidden="true" style={{ position: "relative", width: "44px", height: "44px", borderRadius: "50%", cursor: "grab", touchAction: "none", border: "1px solid #0B0B0B", boxSizing: "border-box", transform: `rotate(${v.knobRot})` }}>
+              <span style={{ position: "absolute", left: "50%", top: "5px", width: "7px", height: "7px", marginLeft: "-3.5px", borderRadius: "50%", background: "#E5322B" }}></span>
+            </div>
+            <button type="button" onClick={v.seekPrev} className="pg-press" style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: "#EFEFEC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>← Seek</button>
+            <button type="button" onClick={v.toggleScan} aria-pressed={v.scan} style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: v.scan ? "#0B0B0B" : "#FCEB3F", color: v.scan ? "#FCEB3F" : "#0B0B0B", display: "flex", alignItems: "center", justifyContent: "center", gap: "7px", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>
+              <Eq on={v.scan} h={12} />
+              {v.scanTxt}
             </button>
-          ))}
-          <div style={{ position: "absolute", left: "0", right: "0", top: "72px", height: "1px", background: "#0B0B0B", pointerEvents: "none" }}></div>
-          <div style={{ position: "absolute", left: "0", right: "0", top: "73px", height: "8px", pointerEvents: "none" }}>
-            {v.ticks.map((t, i) => <span key={i} style={{ position: "absolute", left: t.x, top: "0", width: "1px", height: t.h, background: "#0B0B0B" + t.a }}></span>)}
+            <button type="button" onClick={v.seekNext} className="pg-press" style={{ all: "unset", cursor: "pointer", height: "44px", borderRadius: "999px", background: "#EFEFEC", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: "500", whiteSpace: "nowrap" }}>Seek →</button>
           </div>
-          <div aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "11px", pointerEvents: "none", ...LABEL, fontSize: "9px" }}>
-            {v.numsM.map((n) => <span key={n.t} style={{ position: "absolute", left: n.x, transform: "translateX(-50%)" }}>{n.t}</span>)}
-          </div>
-          <div aria-hidden="true" style={{ position: "absolute", top: "0", left: v.needleX, transform: `translateX(${v.f < 93 ? "-4%" : v.f > 103 ? "-96%" : "-50%"})`, height: "20px", maxWidth: "280px", padding: "0 10px", borderRadius: "999px", background: v.lblBg, color: "#FFFFFF", display: "flex", alignItems: "center", fontSize: "12px", fontWeight: "500", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", pointerEvents: "none", zIndex: "2" }}>{v.lblTxt}</div>
-          <div style={{ position: "absolute", top: "20px", bottom: "11px", left: v.needleX, width: "2px", marginLeft: "-1px", background: "#E5322B", pointerEvents: "none", zIndex: "1" }}></div>
-        </div>
+        </section>
       </div>
 
-      {/* Guide */}
-      <section style={{ padding: `64px ${PAD} 64px`, display: "flex", flexDirection: "column", gap: "16px" }}>
+      {/* Guide: band filters above the line-up */}
+      <section style={{ padding: `56px ${PAD} 64px`, display: "flex", flexDirection: "column", gap: "16px" }}>
         <div style={{ display: "flex", alignItems: "baseline", gap: "14px", paddingTop: "10px", borderTop: "1px solid #0B0B0B", ...LABEL }}>
           <span style={{ color: "#E5322B" }}>Guide</span>
           <span>Tonight’s line‑up</span>
         </div>
+        <Bands v={v} scroll />
         <div style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid #0B0B0B1F" }}>
           {v.guide.map((g) => (
-            <button key={g.key} type="button" onClick={g.onTune} style={{ all: "unset", cursor: "pointer", display: "grid", gridTemplateColumns: "60px minmax(0,1fr) auto", gap: "12px", alignItems: "center", padding: "10px 6px", borderTop: "1px solid #0B0B0B1F", background: g.bg, opacity: g.op, transition: "background .25s, opacity .3s" }}>
+            <button key={g.key} type="button" onClick={g.onTune} style={{ all: "unset", cursor: "pointer", display: "grid", gridTemplateColumns: "60px minmax(0,1fr) auto", gap: "12px", alignItems: "center", padding: "10px 6px", borderTop: "1px solid #0B0B0B1F", background: g.bg, transition: "background .25s" }}>
               <span style={{ position: "relative", width: "60px", height: "44px", borderRadius: "8px", overflow: "hidden", background: "#E2E2DE" }}>
                 <span style={{ position: "absolute", inset: "0", display: "grid", placeItems: "center", fontFamily: "'Geist Mono',monospace", fontSize: "10px", color: "#6E6E69" }}>{g.n}</span>
                 <StationMedia s={g} thumb />
@@ -249,6 +220,7 @@ export default function PlaygroundMobile({ v }) {
               {` · ${v.cur.type} · ${v.cur.y}`}
             </span>
             <h2 style={{ margin: "0", ...DISPLAY, fontSize: "33px", lineHeight: ".95", letterSpacing: "-.055em" }}>{v.cur.t}</h2>
+            <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.45" }}>{v.cur.d}</p>
             <span style={{ fontSize: "13.5px", paddingTop: "10px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "4px" }}>
               <button type="button" onClick={v.seekPrev} style={{ all: "unset", cursor: "pointer", height: "50px", borderRadius: "999px", background: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "13.5px", fontWeight: "500" }}>← Prev</button>

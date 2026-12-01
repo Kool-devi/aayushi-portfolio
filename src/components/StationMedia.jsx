@@ -4,7 +4,7 @@ import React from 'react';
 
 const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' };
 
-export default function StationMedia({ s, fit = 'cover', thumb = false, bg = '#0B0B0B' }) {
+export default function StationMedia({ s, fit = 'cover', thumb = false, bg = '#0B0B0B', compact = false }) {
   if (s.video) {
     return thumb ? (
       // a still of the first frame: no autoplay in the list
@@ -19,8 +19,8 @@ export default function StationMedia({ s, fit = 'cover', thumb = false, bg = '#0
   if (thumb) return null; // the list shows the frequency instead
   return (
     <span role="img" aria-label={`${s.t}, image coming soon`} style={{ ...fill, background: '#DCDBD7', display: 'grid', placeItems: 'center' }}>
-      <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px', textAlign: 'center', padding: '0 24px' }}>
-        <span style={{ fontFamily: "'Funnel Sans',sans-serif", fontWeight: 400, fontSize: '64px', lineHeight: '.9', letterSpacing: '-.06em', color: '#0B0B0B' }}>{s.f}</span>
+      <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: compact ? '6px' : '10px', textAlign: 'center', padding: '0 24px' }}>
+        <span style={{ fontFamily: "'Funnel Sans',sans-serif", fontWeight: 400, fontSize: compact ? '40px' : '64px', lineHeight: '.9', letterSpacing: '-.06em', color: '#0B0B0B' }}>{s.f}</span>
         <span style={{ fontFamily: "'Geist',sans-serif", fontWeight: 500, fontSize: '10.5px', lineHeight: 1.35, letterSpacing: '.02em', textTransform: 'uppercase', color: '#6E6E69' }}>Station {s.n} · Coming soon</span>
       </span>
     </span>

@@ -101,8 +101,9 @@ export default class PlaygroundLogic extends React.Component {
     el.addEventListener('wheel', this.onWheel, { passive: false });
   };
 
+  // The band filter only narrows the line-up list; the dial always carries every station.
   inBand(d) { return this.state.band === 'All' || d.type === this.state.band; }
-  live() { return this.data.filter((d) => this.inBand(d)); }
+  live() { return this.data; }
   nearest(f) {
     let best = null, bd = 99;
     this.live().forEach((d) => { const x = Math.abs(d.f - f); if (x < bd) { bd = x; best = d; } });
@@ -129,7 +130,6 @@ export default class PlaygroundLogic extends React.Component {
     this.setState({ target: nx.f });
   }
   tuneTo(d) {
-    if (!this.inBand(d)) this.setState({ band: 'All' });
     clearTimeout(this.hold); this.hold = null;
     this.setState({ target: d.f, scan: false });
   }
@@ -173,10 +173,10 @@ export default class PlaygroundLogic extends React.Component {
       seekPrev: () => this.seek(-1), seekNext: () => this.seek(1),
       bands: types.map((t) => {
         const on = t === S.band;
-        return { t, on, c: t === 'All' ? D.length : D.filter((d) => d.type === t).length, onPick: () => this.setState({ band: t }, () => this.seek(1)) };
+        return { t, on, c: t === 'All' ? D.length : D.filter((d) => d.type === t).length, onPick: () => this.setState({ band: t }) };
       }),
-      bandRef: (el) => { this.bandEl = el; this.wheelRef(el); },
-      knobRef: this.wheelRef,
+      bandRef: (el) => { this.bandEl = el; }, // the scale itself, for mapping pointer x to MHz
+      wheelRef: this.wheelRef,
       onBandDown: (e) => {
         if (e.button) return;
         e.preventDefault();
@@ -191,7 +191,7 @@ export default class PlaygroundLogic extends React.Component {
         else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); const L = this.live(); if (L.length) this.tuneTo(e.key === 'Home' ? L[0] : L[L.length - 1]); }
       },
       dialText: locked ? `${cur.f} MHz, ${cur.t}` : `${S.f.toFixed(1)} MHz, ${status.toLowerCase()}`,
-      lblTxt: locked ? cur.t + ' · ' + cur.f : S.f.toFixed(1) + ' MHz', lblBg: locked ? '#0B0B0B' : '#6E6E69',
+      bandName: S.band,
       needleX: pct(S.f), knobRot: ((S.f - F_MIN) / (F_MAX - F_MIN) * 720) + 'deg',
       onKnobDown: (e) => {
         if (e.button) return;
@@ -203,18 +203,17 @@ export default class PlaygroundLogic extends React.Component {
       ticks, nums,
       numsM: [88, 92, 96, 100, 104, 108].map((f) => ({ t: String(f), x: pct(f) })),
       stations: D.map((d, i) => {
-        const on = i === idx && locked, ok = this.inBand(d);
+        const on = i === idx && locked;
         return {
-          t: d.t, n: n2(i), x: pct(d.f), i, on, ok,
-          bg: on ? '#E5322B' : ok ? '#FFFFFF' : 'transparent', fg: on ? '#FFFFFF' : ok ? '#0B0B0B' : '#0B0B0B59',
+          t: d.t, n: n2(i), x: pct(d.f), i, on,
           stop: (e) => e.stopPropagation(), onTune: () => this.tuneTo(d),
         };
       }),
-      guide: D.map((d, i) => {
-        const on = i === idx && locked, ok = this.inBand(d);
+      guide: D.map((d, i) => ({ d, i })).filter(({ d }) => this.inBand(d)).map(({ d, i }) => {
+        const on = i === idx && locked;
         return {
           ...media(d), key: i, t: d.t, type: d.type, y: d.y, f: d.f.toFixed(1), n: n2(i), on,
-          bg: on ? '#FCEB3F' : 'transparent', fc: on ? '#E5322B' : '#6E6E69', op: ok ? 1 : 0.35,
+          bg: on ? '#FCEB3F' : 'transparent', fc: on ? '#E5322B' : '#6E6E69',
           live: on ? '● On air' : 'Tune in →', lc: on ? '#E5322B' : '#6E6E69',
           onTune: () => { this.tuneTo(d); const el = document.getElementById('radio'); if (el) scrollToSection(el); },
         };
