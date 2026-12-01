@@ -147,7 +147,7 @@ export default class PlaygroundLogic extends React.Component {
     const sig = near.d ? Math.max(0, 1 - near.dist / 0.7) : 0;
     const locked = sig > 0.9;
     const idx = near.d ? D.indexOf(near.d) : 0;
-    const media = (d) => ({ video: d.video || '', videoSmall: d.videoSmall || '', poster: d.poster || '', image: d.video ? '' : d.image || '', fit: d.fit || '', fitSmall: d.fitSmall || '', bg: d.bg || '' });
+    const media = (d) => ({ video: d.video || '', videoSmall: d.videoSmall || '', poster: d.poster || '', image: d.video ? '' : d.image || '', fit: d.fit || '', fitSmall: d.fitSmall || '', bg: d.bg || '', backdrop: d.backdrop || '', ar: d.ar || 0 });
     const meta = (d) => [d.type, d.y].filter(Boolean).join(' · '); // empty details are hidden
     const cur = { ...D[idx], ...media(D[idx]), n: n2(idx), f: D[idx].f.toFixed(1), key: idx, meta: meta(D[idx]) };
     const types = ['All', ...Array.from(new Set(D.map((d) => d.type).filter(Boolean)))];

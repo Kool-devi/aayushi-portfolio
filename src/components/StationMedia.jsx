@@ -6,11 +6,17 @@ const fill = { position: 'absolute', inset: 0, width: '100%', height: '100%', di
 
 export default function StationMedia({ s, fit: fitProp, thumb = false, bg: bgProp, compact = false, small = false }) {
   // a station can ask to be shown whole (fit: 'contain'), on phones only (fitSmall), on its own
-  // backdrop colour, or on a soft blurred copy of its poster (bg: 'blur') for textured backdrops
+  // backdrop colour (bg), or on a backdrop image made from its own edges (backdrop + ar, the
+  // visual's width / height; see scripts/edge-backdrop.py) for textured backgrounds
   const fit = fitProp || (small && s.fitSmall) || s.fit || 'cover';
-  const blur = s.bg === 'blur' && s.poster && fit === 'contain';
-  const bg = blur ? 'transparent' : (s.bg && s.bg !== 'blur' ? s.bg : bgProp || '#0B0B0B');
-  const backdrop = blur && <span aria-hidden="true" style={{ ...fill, backgroundImage: `url(${s.poster})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(28px)', transform: 'scale(1.2)' }} />;
+  const edge = fit === 'contain' && s.backdrop && s.ar;
+  const bg = edge ? 'transparent' : s.bg || bgProp || '#0B0B0B';
+  // the backdrop holds the visual in its middle third, so it is drawn at 3× the visual's
+  // on-screen box (container query units give that box's size)
+  const backdrop = edge && (
+    <img src={s.backdrop} alt="" aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '50%', width: `calc(3 * min(100cqw, 100cqh * ${s.ar}))`, height: `calc(3 * min(100cqw / ${s.ar}, 100cqh))`, maxWidth: 'none', transform: 'translate(-50%, -50%)', pointerEvents: 'none' }} />
+  );
+  const frame = (child) => edge ? <span style={{ ...fill, containerType: 'size', overflow: 'hidden' }}>{backdrop}{child}</span> : child;
   if (s.video) {
     // the list shows the poster still (a few KB) rather than loading the video itself
     if (thumb) {
@@ -19,10 +25,11 @@ export default function StationMedia({ s, fit: fitProp, thumb = false, bg: bgPro
         : <video key={s.video} src={s.video + '#t=0.1'} muted playsInline preload="metadata" aria-hidden="true" style={{ ...fill, objectFit: 'cover', pointerEvents: 'none' }} />;
     }
     const src = (small && s.videoSmall) || s.video; // phones get the lighter copy
-    return <>{backdrop}<video key={src} src={src} poster={s.poster || undefined} autoPlay muted loop playsInline preload="auto" aria-label={s.t} style={{ ...fill, objectFit: fit, background: bg }} /></>;
+    return frame(<video key={src} src={src} poster={s.poster || undefined} autoPlay muted loop playsInline preload="auto" aria-label={s.t} style={{ ...fill, objectFit: fit, background: bg }} />);
   }
   if (s.image) {
-    return <img key={s.image} src={s.image} alt={thumb ? '' : s.t} loading={thumb ? 'lazy' : undefined} decoding="async" style={{ ...fill, objectFit: thumb ? 'cover' : fit, background: thumb ? undefined : bg, pointerEvents: thumb ? 'none' : undefined }} />;
+    const img = <img key={s.image} src={s.image} alt={thumb ? '' : s.t} loading={thumb ? 'lazy' : undefined} decoding="async" style={{ ...fill, objectFit: thumb ? 'cover' : fit, background: thumb ? undefined : bg, pointerEvents: thumb ? 'none' : undefined }} />;
+    return thumb ? img : frame(img);
   }
   if (thumb) return null; // the list shows the frequency instead
   return (
