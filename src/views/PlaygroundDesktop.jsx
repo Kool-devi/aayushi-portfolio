@@ -12,7 +12,7 @@ const LABEL = { fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "
 const DISPLAY = { fontFamily: "'Funnel Sans',sans-serif", fontWeight: "400" };
 const CARD_SHADOW = "0 1px 2px rgba(0,0,0,.04), 0 30px 60px -32px rgba(0,0,0,.25)";
 const ARROW_UR = <path d="M14 86 L84 16 M34 16 L84 16 L84 66" fill="none" stroke="currentColor" strokeWidth="10" strokeLinecap="square"></path>;
-const TICKER = ['Playground FM', 'Twelve stations', 'No ads, just experiments', 'Curiosity over polish', 'Stay tuned'];
+const TICKER = ['Playground FM', '#', 'No ads, just experiments', 'Curiosity over polish', 'Stay tuned'];
 
 export default function PlaygroundDesktop({ v }) {
   const fold = useFold(false);
@@ -61,7 +61,7 @@ export default function PlaygroundDesktop({ v }) {
             </div>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "24px", paddingBottom: "2px" }}>
               <p style={{ margin: "0", ...DISPLAY, fontSize: "22px", lineHeight: "1.12", letterSpacing: "-.035em", maxWidth: "22ch" }}>
-                {"Twelve side projects broadcasting on their own frequency. "}
+                {`${v.countWord} side projects broadcasting on their own frequency. `}
                 <span style={{ fontStyle: "italic" }}>Tune in.</span>
               </p>
               <OnAir />
@@ -85,7 +85,7 @@ export default function PlaygroundDesktop({ v }) {
                 {!v.locked && <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>}
                 {v.statusTxt}
               </span>
-              {v.locked && (
+              {v.locked && (v.cur.video || v.cur.image) && (
                 <button type="button" onClick={v.openCur} className="pg-h-white" style={{ all: "unset", cursor: "zoom-in", position: "absolute", right: "16px", bottom: "16px", height: "44px", padding: "0 8px 0 18px", borderRadius: "999px", background: "#FCEB3F", color: "#0B0B0B", display: "flex", alignItems: "center", gap: "14px", fontSize: "13.5px", fontWeight: "500" }}>
                   {"Open full view "}
                   <span style={{ width: "30px", height: "30px", borderRadius: "50%", background: "#0B0B0B", color: "#FCEB3F", display: "grid", placeItems: "center" }}>
@@ -101,7 +101,7 @@ export default function PlaygroundDesktop({ v }) {
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", paddingBottom: "10px", borderBottom: "1px solid #0B0B0B", ...LABEL }}>
                   <span>
                     <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
-                    {` · ${v.cur.type} · ${v.cur.y}`}
+                    {v.cur.meta && ` · ${v.cur.meta}`}
                   </span>
                   <span aria-hidden="true" style={{ display: "flex", alignItems: "flex-end", gap: "3px", height: "16px" }}>
                     {v.bars.map((b, i) => <span key={i} style={{ width: "4px", height: b.h, background: b.c, transition: "background .2s" }}></span>)}
@@ -110,7 +110,7 @@ export default function PlaygroundDesktop({ v }) {
                 <div style={{ display: "flex", flexDirection: "column", gap: "12px", opacity: v.infoOp, transition: "opacity .25s" }}>
                   <h2 style={{ margin: "0", ...DISPLAY, fontSize: title + "px", lineHeight: ".92", letterSpacing: "-.06em", textWrap: "balance" }}>{v.cur.t}</h2>
                   <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.5", color: "#3C3C38", maxWidth: "40ch", display: "-webkit-box", WebkitLineClamp: "2", WebkitBoxOrient: "vertical", overflow: "hidden" }}>{v.cur.d}</p>
-                  <span style={{ fontSize: "13px", color: "#6E6E69", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Made with {v.cur.tools}</span>
+                  {v.cur.tools && <span style={{ fontSize: "13px", color: "#6E6E69", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>Made with {v.cur.tools}</span>}
                 </div>
                 {v.lost && (
                   <span style={{ position: "absolute", left: "24px", right: "24px", bottom: "22px", padding: "12px 0 0", background: "#FFFFFF", ...DISPLAY, fontStyle: "italic", fontSize: "22px", lineHeight: "1.1", letterSpacing: "-.035em", color: "#6E6E69" }}>
@@ -143,10 +143,12 @@ export default function PlaygroundDesktop({ v }) {
             <span style={{ color: "#E5322B" }}>Guide</span>
             <span>Tonight’s line‑up</span>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-            <span style={{ ...LABEL, color: "#6E6E69" }}>Filter by band</span>
-            <Bands v={v} />
-          </div>
+          {v.hasBands && (
+            <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+              <span style={{ ...LABEL, color: "#6E6E69" }}>Filter by band</span>
+              <Bands v={v} />
+            </div>
+          )}
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0,1fr))", alignSelf: "start", gap: "0 32px", borderBottom: "1px solid #0B0B0B1F" }}>
           {v.guide.map((g) => (
@@ -158,7 +160,7 @@ export default function PlaygroundDesktop({ v }) {
               </span>
               <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
                 <span style={{ fontSize: "16px", fontWeight: "500", letterSpacing: "-.015em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{g.t}</span>
-                <span style={{ fontSize: "12.5px", color: "#6E6E69", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{g.type} · {g.y}</span>
+                <span style={{ fontSize: "12.5px", color: "#6E6E69", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{g.meta || g.kind}</span>
               </span>
               <span style={{ fontSize: "12px", fontWeight: "500", whiteSpace: "nowrap", color: g.lc }}>{g.live}</span>
             </button>
@@ -172,7 +174,7 @@ export default function PlaygroundDesktop({ v }) {
           {[0, 1, 2, 3].map((k) => (
             <span key={k} style={{ paddingRight: "40px" }}>
               {TICKER.map((t) => (
-                <React.Fragment key={t}>{t + " "}<span style={{ color: "#FCEB3F" }}>/</span>{" "}</React.Fragment>
+                <React.Fragment key={t}>{(t === "#" ? `${v.countWord} stations` : t) + " "}<span style={{ color: "#FCEB3F" }}>/</span>{" "}</React.Fragment>
               ))}
             </span>
           ))}
@@ -230,11 +232,11 @@ function FullView({ v }) {
           </div>
           <span style={LABEL}>
             <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
-            {` · ${v.cur.type} · ${v.cur.y}`}
+            {v.cur.meta && ` · ${v.cur.meta}`}
           </span>
           <h2 style={{ margin: "0", ...DISPLAY, fontSize: "48px", lineHeight: ".95", letterSpacing: "-.055em" }}>{v.cur.t}</h2>
           {v.cur.d && <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.5" }}>{v.cur.d}</p>}
-          <span style={{ fontSize: "14px", paddingTop: "14px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>
+          {v.cur.tools && <span style={{ fontSize: "14px", paddingTop: "14px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>}
           <div style={{ marginTop: "auto", display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
             <button type="button" onClick={v.seekPrev} className="pg-h-ink" style={{ all: "unset", cursor: "pointer", height: "52px", borderRadius: "999px", background: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "500" }}>← Prev station</button>
             <button type="button" onClick={v.seekNext} className="pg-h-red" style={{ all: "unset", cursor: "pointer", height: "52px", borderRadius: "999px", background: "#0B0B0B", color: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "14px", fontWeight: "500" }}>Next station →</button>

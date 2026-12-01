@@ -148,8 +148,10 @@ export default class PlaygroundLogic extends React.Component {
     const locked = sig > 0.9;
     const idx = near.d ? D.indexOf(near.d) : 0;
     const media = (d) => ({ video: d.video || '', videoSmall: d.videoSmall || '', poster: d.poster || '', image: d.video ? '' : d.image || '', fit: d.fit || '', bg: d.bg || '' });
-    const cur = { ...D[idx], ...media(D[idx]), n: n2(idx), f: D[idx].f.toFixed(1), key: idx };
-    const types = ['All', ...Array.from(new Set(D.map((d) => d.type)))];
+    const meta = (d) => [d.type, d.y].filter(Boolean).join(' · '); // empty details are hidden
+    const cur = { ...D[idx], ...media(D[idx]), n: n2(idx), f: D[idx].f.toFixed(1), key: idx, meta: meta(D[idx]) };
+    const types = ['All', ...Array.from(new Set(D.map((d) => d.type).filter(Boolean)))];
+    const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
     const ticks = [];
     for (let i = 0; i <= 100; i++) {
       const f = F_MIN + i * 0.2, major = i % 10 === 0, mid = i % 5 === 0;
@@ -194,6 +196,8 @@ export default class PlaygroundLogic extends React.Component {
       },
       dialText: locked ? `${cur.f} MHz, ${cur.t}` : `${S.f.toFixed(1)} MHz, ${status.toLowerCase()}`,
       bandName: S.band,
+      hasBands: types.length > 1, // the filters show once stations have a type
+      countWord: WORDS[D.length] || String(D.length),
       needleX: pct(S.f), knobRot: ((S.f - F_MIN) / (F_MAX - F_MIN) * 720) + 'deg',
       onKnobDown: (e) => {
         if (e.button) return;
@@ -214,7 +218,7 @@ export default class PlaygroundLogic extends React.Component {
       guide: D.map((d, i) => ({ d, i })).filter(({ d }) => this.inBand(d)).map(({ d, i }) => {
         const on = i === idx && locked;
         return {
-          ...media(d), key: i, t: d.t, type: d.type, y: d.y, f: d.f.toFixed(1), n: n2(i), on,
+          ...media(d), key: i, t: d.t, meta: meta(d), kind: d.video ? 'Video' : d.image ? 'Image' : 'Coming soon', f: d.f.toFixed(1), n: n2(i), on,
           bg: on ? '#FCEB3F' : 'transparent', fc: on ? '#E5322B' : '#6E6E69',
           live: on ? '● Playing' : 'Tune in →', lc: on ? '#E5322B' : '#6E6E69',
           onTune: () => { this.tuneTo(d); const el = document.getElementById('radio'); if (el) scrollToSection(el); },

@@ -13,7 +13,7 @@ const LABEL = { fontFamily: "'Geist',sans-serif", fontWeight: "500", fontSize: "
 const DISPLAY = { fontFamily: "'Funnel Sans',sans-serif", fontWeight: "400" };
 const PAD = "20px";
 const ARROW_UR = <path d="M14 86 L84 16 M34 16 L84 16 L84 66" fill="none" stroke="currentColor" strokeWidth="11" strokeLinecap="square"></path>;
-const TICKER = ['Playground FM', 'Twelve stations', 'No ads, just experiments', 'Curiosity over polish', 'Stay tuned'];
+const TICKER = ['Playground FM', '#', 'No ads, just experiments', 'Curiosity over polish', 'Stay tuned'];
 
 export default function PlaygroundMobile({ v }) {
   const fold = useFold(true);
@@ -55,7 +55,7 @@ export default function PlaygroundMobile({ v }) {
             </h1>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "14px" }}>
               <p style={{ margin: "0", ...DISPLAY, fontSize: "15.5px", lineHeight: "1.15", letterSpacing: "-.03em", maxWidth: "25ch" }}>
-                {"Twelve side projects, each on its own frequency. "}
+                {`${v.countWord} side projects, each on its own frequency. `}
                 <span style={{ fontStyle: "italic" }}>Tune in.</span>
               </p>
               <OnAir small />
@@ -78,7 +78,7 @@ export default function PlaygroundMobile({ v }) {
               {!v.locked && <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>}
               {v.statusTxt}
             </span>
-            {v.locked && (
+            {v.locked && (v.cur.video || v.cur.image) && (
               <button type="button" onClick={v.openCur} style={{ all: "unset", cursor: "zoom-in", position: "absolute", right: "10px", bottom: "10px", height: "40px", padding: "0 6px 0 16px", borderRadius: "999px", background: "#FCEB3F", color: "#0B0B0B", display: "flex", alignItems: "center", gap: "12px", fontSize: "13px", fontWeight: "500" }}>
                 {"Open full view "}
                 <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: "#0B0B0B", color: "#FCEB3F", display: "grid", placeItems: "center" }}>
@@ -93,7 +93,7 @@ export default function PlaygroundMobile({ v }) {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", paddingBottom: "8px", borderBottom: "1px solid #0B0B0B", ...LABEL }}>
               <span style={{ minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                 <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
-                {` · ${v.cur.type} · ${v.cur.y}`}
+                {v.cur.meta && ` · ${v.cur.meta}`}
               </span>
               <span aria-hidden="true" style={{ flex: "none", display: "flex", alignItems: "flex-end", gap: "3px", height: "14px" }}>
                 {v.bars.map((b, i) => <span key={i} style={{ width: "4px", height: b.h, background: b.c, transition: "background .2s" }}></span>)}
@@ -133,7 +133,7 @@ export default function PlaygroundMobile({ v }) {
           <span style={{ color: "#E5322B" }}>Guide</span>
           <span>Tonight’s line‑up</span>
         </div>
-        <Bands v={v} scroll />
+        {v.hasBands && <Bands v={v} scroll />}
         <div style={{ display: "flex", flexDirection: "column", borderBottom: "1px solid #0B0B0B1F" }}>
           {v.guide.map((g) => (
             <button key={g.key} type="button" onClick={g.onTune} style={{ all: "unset", cursor: "pointer", display: "grid", gridTemplateColumns: "60px minmax(0,1fr) auto", gap: "12px", alignItems: "center", padding: "10px 6px", borderTop: "1px solid #0B0B0B1F", background: g.bg, transition: "background .25s" }}>
@@ -145,7 +145,7 @@ export default function PlaygroundMobile({ v }) {
                 <span style={{ fontSize: "15px", fontWeight: "500", letterSpacing: "-.015em", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{g.t}</span>
                 <span style={{ fontSize: "12px", color: "#6E6E69", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   <span style={{ fontFamily: "'Geist Mono',monospace", color: g.fc }}>{g.f}</span>
-                  {` · ${g.type} · ${g.y}`}
+                  {` · ${g.meta || g.kind}`}
                 </span>
               </span>
               <span style={{ fontSize: "11.5px", fontWeight: "500", whiteSpace: "nowrap", color: g.lc }}>{g.live}</span>
@@ -160,7 +160,7 @@ export default function PlaygroundMobile({ v }) {
           {[0, 1].map((k) => (
             <span key={k} style={{ paddingRight: "40px" }}>
               {TICKER.map((t) => (
-                <React.Fragment key={t}>{t + " "}<span style={{ color: "#FCEB3F" }}>/</span>{" "}</React.Fragment>
+                <React.Fragment key={t}>{(t === "#" ? `${v.countWord} stations` : t) + " "}<span style={{ color: "#FCEB3F" }}>/</span>{" "}</React.Fragment>
               ))}
             </span>
           ))}
@@ -212,11 +212,11 @@ export default function PlaygroundMobile({ v }) {
             </div>
             <span style={LABEL}>
               <span style={{ color: "#E5322B" }}>Station {v.cur.n}</span>
-              {` · ${v.cur.type} · ${v.cur.y}`}
+              {v.cur.meta && ` · ${v.cur.meta}`}
             </span>
             <h2 style={{ margin: "0", ...DISPLAY, fontSize: "33px", lineHeight: ".95", letterSpacing: "-.055em" }}>{v.cur.t}</h2>
             {v.cur.d && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.45" }}>{v.cur.d}</p>}
-            <span style={{ fontSize: "13.5px", paddingTop: "10px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>
+            {v.cur.tools && <span style={{ fontSize: "13.5px", paddingTop: "10px", borderTop: "1px solid #0B0B0B" }}>Made with {v.cur.tools}</span>}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px", marginTop: "4px" }}>
               <button type="button" onClick={v.seekPrev} style={{ all: "unset", cursor: "pointer", height: "50px", borderRadius: "999px", background: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "13.5px", fontWeight: "500" }}>← Prev</button>
               <button type="button" onClick={v.seekNext} style={{ all: "unset", cursor: "pointer", height: "50px", borderRadius: "999px", background: "#0B0B0B", color: "#FFFFFF", display: "grid", placeItems: "center", fontSize: "13.5px", fontWeight: "500" }}>Next →</button>
