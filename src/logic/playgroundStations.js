@@ -9,6 +9,8 @@
 //          poster: a still shown while the video loads, also used as the line-up thumbnail
 //   fit: 'contain' shows the whole visual instead of cropping it to fill the screen; set bg to
 //        the visual's own edge colour so the leftover space blends in (e.g. fit: 'contain', bg: '#262626')
+//   fitSmall: the same, for phones only · bg: 'blur' fills the leftover space with a soft blurred
+//        copy of the poster (for textured backdrops like marble)
 // Paths are relative to the site root, like the case studies' Mockups/ and Videos/ folders.
 // `f` is the station's frequency; keep them at least ~1.4 apart (88–108) so the dial can tell them apart.
 export const STATIONS = [
@@ -17,6 +19,6 @@ export const STATIONS = [
   { f: 95.0, t: 'Salesmate Marketing Visuals', type: '', y: '', tools: '', d: '', video: 'Videos/Playground/salesmate-marketing.mp4', videoSmall: 'Videos/Playground/salesmate-marketing-mobile.mp4', poster: 'Videos/Playground/salesmate-marketing.webp' },
   { f: 98.0, t: 'Fascinating Diamonds', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
   { f: 101.0, t: 'Databahn', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
-  { f: 104.0, t: 'Food Port', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
+  { f: 104.0, t: 'Food Port', type: '', y: '', tools: '', d: '', video: 'Videos/Playground/food-port.mp4', videoSmall: 'Videos/Playground/food-port-mobile.mp4', poster: 'Videos/Playground/food-port.webp', fitSmall: 'contain', bg: 'blur' },
   { f: 107.0, t: 'Dealpath', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
 ];
