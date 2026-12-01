@@ -20,5 +20,5 @@ export const STATIONS = [
   { f: 98.0, t: 'Fascinating Diamonds', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
   { f: 101.0, t: 'Databahn', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
   { f: 104.0, t: 'Food Port', type: '', y: '', tools: '', d: '', video: 'Videos/Playground/food-port.mp4', videoSmall: 'Videos/Playground/food-port-mobile.mp4', poster: 'Videos/Playground/food-port.webp', fitSmall: 'contain', bg: 'blur' },
-  { f: 107.0, t: 'Dealpath', type: '', y: '', tools: '', d: '', image: '', video: '', poster: '' },
+  { f: 107.0, t: 'Dealpath', type: '', y: '', tools: '', d: '', video: 'Videos/Playground/dealpath.mp4', poster: 'Videos/Playground/dealpath.webp', fitSmall: 'contain', bg: '#F2F2F2' },
 ];
