@@ -164,7 +164,7 @@ export default class PlaygroundLogic extends React.Component {
       cur, locked, lost: sig < 0.15, f: S.f,
       freqTxt: S.f.toFixed(1),
       picOp: 0.15 + sig * 0.85, picBlur: ((1 - sig) * 14).toFixed(1) + 'px', picSat: (0.2 + sig * 0.8).toFixed(2), picSc: (1 + (1 - sig) * 0.06).toFixed(3),
-      noiseOp: (1 - sig) * 0.9, lineOp: 0.25 + (1 - sig) * 0.6,
+      noiseOp: (1 - sig) * 0.9, lineOp: 0.1 + (1 - sig) * 0.75, // scanlines fade back once tuned in, so the visual reads clearly
       lampC: lamp, statusShort: status,
       // the screen's tag: just the frequency once tuned in (the header already says On air)
       statusTxt: locked ? S.f.toFixed(1) + ' MHz' : (sig > 0.3 ? 'Picking up a signal… ' : 'Static · ') + S.f.toFixed(1),
