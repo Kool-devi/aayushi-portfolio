@@ -69,21 +69,9 @@ export default function PlaygroundDesktop({ v }) {
           </div>
         </header>
 
-        <section aria-label="Playground radio" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "12px", padding: "16px 40px 20px" }}>
-          {/* The dial: a tuning window set into the radio's front panel */}
-          <div style={{ flex: "none", display: "grid", gridTemplateColumns: "196px minmax(0,1fr)", alignItems: "center", gap: "8px", padding: "8px", borderRadius: "999px", background: "#FFFFFF", boxShadow: CARD_SHADOW }}>
-            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "4px", paddingLeft: "22px" }}>
-              <span style={{ display: "flex", alignItems: "center", gap: "7px", ...LABEL, color: "#6E6E69" }}>
-                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
-                {v.statusShort}
-              </span>
-              <span style={{ fontFamily: "'Geist Mono',monospace", fontSize: "28px", lineHeight: "1", letterSpacing: "-.03em" }}>
-                {v.freqTxt}
-                <span style={{ fontSize: "13px", letterSpacing: "0", marginLeft: "6px", color: "#6E6E69" }}>MHz</span>
-              </span>
-            </div>
-            <Dial v={v} height={84} pad={40} />
-          </div>
+        <section aria-label="Playground radio" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "14px", padding: "18px 40px 20px" }}>
+          {/* The dial: a slim groove under the header, so the visuals stay the focus */}
+          <Dial v={v} />
 
           <div style={{ flex: "1", minHeight: "280px", maxHeight: "640px", display: "grid", gridTemplateColumns: "minmax(0,7fr) minmax(0,5fr)", gridTemplateRows: "minmax(0,1fr)", gap: "12px" }}>
             {/* The screen */}
@@ -93,8 +81,8 @@ export default function PlaygroundDesktop({ v }) {
               </div>
               <div className="pg-noise" style={{ position: "absolute", inset: "-20%", pointerEvents: "none", opacity: v.noiseOp, transition: "opacity .2s", mixBlendMode: "screen" }}></div>
               <div className="pg-lines" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px)", opacity: v.lineOp }}></div>
-              <span aria-live="polite" style={{ position: "absolute", left: "16px", top: "16px", display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", borderRadius: "999px", background: "rgba(255,255,255,.9)", pointerEvents: "none", ...LABEL, letterSpacing: ".03em" }}>
-                <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
+              <span aria-live="polite" style={{ position: "absolute", left: "16px", top: "16px", display: "flex", alignItems: "center", gap: "8px", padding: "7px 12px", borderRadius: "999px", background: v.locked ? "rgba(11,11,11,.72)" : "rgba(255,255,255,.9)", color: v.locked ? "#FFFFFF" : "#0B0B0B", pointerEvents: "none", fontFamily: "'Geist Mono',monospace", fontSize: "12px", transition: "background .25s, color .25s" }}>
+                {!v.locked && <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>}
                 {v.statusTxt}
               </span>
               {v.locked && (

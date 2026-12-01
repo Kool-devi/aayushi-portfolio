@@ -12,34 +12,28 @@ export function OnAir({ small = false }) {
   );
 }
 
-// The tuning window: a dark, recessed slot with the scale, the station markers and the needle.
-// `pad` keeps the scale's ends clear of the rounded edges; `rows` staggers the markers on narrow
-// windows so neighbouring stations don't overlap.
-export function Dial({ v, height, pad, rows = 1, small = false }) {
-  const chipH = small ? 19 : 22;
-  const chipTop = small ? 7 : 14;
-  const line = rows > 1 ? chipTop + chipH * 2 + 6 : chipTop + chipH + 12;
+// The tuning dial: a slim groove pressed into the page, with a faint scale, one dark mark per
+// station and a fine red needle. Kept deliberately quiet so the station visuals lead.
+export function Dial({ v, small = false }) {
+  const h = small ? 34 : 38;
   return (
     <div ref={v.wheelRef} data-lenis-prevent onPointerDown={v.onBandDown} onKeyDown={v.onDialKey} tabIndex={0} role="slider" aria-label="Tuning dial" aria-valuemin={88} aria-valuemax={108} aria-valuenow={v.f} aria-valuetext={v.dialText}
-      style={{ position: "relative", height: height + "px", padding: `0 ${pad}px`, borderRadius: "999px", overflow: "hidden", cursor: "ew-resize", touchAction: "none", userSelect: "none", background: "linear-gradient(180deg, #1E1E1C 0%, #0B0B0B 38%, #0B0B0B 70%, #1A1A18 100%)", boxShadow: "inset 0 3px 10px rgba(0,0,0,.75), inset 0 -1px 0 rgba(255,255,255,.08)" }}>
+      style={{ flex: "none", position: "relative", height: h + "px", padding: small ? "0 16px" : "0 24px", borderRadius: "999px", cursor: "ew-resize", touchAction: "none", userSelect: "none", background: "#E4E4E0", boxShadow: "inset 0 1px 3px rgba(0,0,0,.14), inset 0 -1px 0 rgba(255,255,255,.8)" }}>
       <div ref={v.bandRef} style={{ position: "relative", height: "100%" }}>
+        {v.ticks.map((t, i) => {
+          if (small && i % 5) return null; // phones: whole MHz only
+          const major = i % 10 === 0;
+          const th = major ? 7 : i % 5 === 0 ? 5 : 3;
+          return <span key={i} style={{ position: "absolute", left: t.x, top: `calc(50% - ${th / 2}px)`, width: "1px", height: th + "px", background: major ? "#0B0B0B4D" : "#0B0B0B26", pointerEvents: "none" }}></span>;
+        })}
         {v.stations.map((s) => (
-          <button key={s.n} type="button" tabIndex={-1} onClick={s.onTune} onPointerDown={s.stop} title={s.t} aria-label={`Tune to ${s.t}`} className={s.on ? undefined : "pg-h-white"}
-            style={{ all: "unset", cursor: "pointer", position: "absolute", left: s.x, top: (chipTop + (rows > 1 && s.i % 2 ? chipH + 4 : 0)) + "px", transform: "translateX(-50%)", height: chipH + "px", minWidth: small ? "24px" : "26px", padding: small ? "0 5px" : "0 6px", boxSizing: "border-box", borderRadius: "999px", display: "grid", placeItems: "center", background: s.on ? "#E5322B" : "rgba(255,255,255,.14)", color: s.on ? "#FFFFFF" : "rgba(255,255,255,.85)", ...LABEL, fontSize: small ? "9.5px" : "10px", transition: "background .2s, color .2s" }}>
-            {s.n}
+          <button key={s.n} type="button" tabIndex={-1} onClick={s.onTune} onPointerDown={s.stop} title={s.t} aria-label={`Tune to ${s.t}`} className="pg-mark"
+            style={{ all: "unset", cursor: "pointer", position: "absolute", left: s.x, top: "0", bottom: "0", width: "16px", marginLeft: "-8px", display: "grid", placeItems: "center" }}>
+            <span style={{ display: "block", width: "2px", height: small ? "12px" : "14px", borderRadius: "1px", background: s.on ? "#E5322B" : "#0B0B0BB3", transition: "background .2s, height .2s" }}></span>
           </button>
         ))}
-        <div style={{ position: "absolute", left: "0", right: "0", top: line + "px", height: "1px", background: "rgba(255,255,255,.45)", pointerEvents: "none" }}></div>
-        <div style={{ position: "absolute", left: "0", right: "0", top: (line + 1) + "px", height: "8px", pointerEvents: "none" }}>
-          {v.ticks.map((t, i) => <span key={i} style={{ position: "absolute", left: t.x, top: "0", width: "1px", height: t.h, background: "#FFFFFF" + t.a }}></span>)}
-        </div>
-        <div aria-hidden="true" style={{ position: "absolute", left: "0", right: "0", bottom: small ? "5px" : "10px", height: "12px", pointerEvents: "none", ...LABEL, fontSize: small ? "9px" : "10px", color: "rgba(255,255,255,.55)" }}>
-          {(small ? v.numsM : v.nums).map((n) => <span key={n.t} style={{ position: "absolute", left: n.x, transform: "translateX(-50%)" }}>{n.t}</span>)}
-        </div>
-        <div style={{ position: "absolute", top: "6px", bottom: "6px", left: v.needleX, width: "2px", marginLeft: "-1px", background: "#E5322B", boxShadow: "0 0 10px 1px rgba(229,50,43,.75)", pointerEvents: "none", zIndex: "1" }}></div>
+        <div style={{ position: "absolute", top: "5px", bottom: "5px", left: v.needleX, width: "2px", marginLeft: "-1px", borderRadius: "1px", background: "#E5322B", pointerEvents: "none" }}></div>
       </div>
-      {/* glass */}
-      <div style={{ position: "absolute", inset: "0", borderRadius: "inherit", background: "linear-gradient(180deg, rgba(255,255,255,.08), transparent 42%)", pointerEvents: "none", zIndex: "2" }}></div>
     </div>
   );
 }

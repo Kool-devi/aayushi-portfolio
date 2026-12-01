@@ -165,7 +165,8 @@ export default class PlaygroundLogic extends React.Component {
       picOp: 0.15 + sig * 0.85, picBlur: ((1 - sig) * 14).toFixed(1) + 'px', picSat: (0.2 + sig * 0.8).toFixed(2), picSc: (1 + (1 - sig) * 0.06).toFixed(3),
       noiseOp: (1 - sig) * 0.9, lineOp: 0.25 + (1 - sig) * 0.6,
       lampC: lamp, statusShort: status,
-      statusTxt: locked ? 'On air · ' + cur.t : sig > 0.3 ? 'Picking up a signal…' : 'Static',
+      // the screen's tag: just the frequency once tuned in (the header already says On air)
+      statusTxt: locked ? S.f.toFixed(1) + ' MHz' : (sig > 0.3 ? 'Picking up a signal… ' : 'Static · ') + S.f.toFixed(1),
       infoOp: 0.15 + sig * 0.85,
       bars: [0.1, 0.3, 0.5, 0.7, 0.9].map((th, i) => ({ h: (6 + i * 3) + 'px', c: sig >= th ? (locked ? '#E5322B' : '#0B0B0B') : '#E2E2DE' })),
       scan: S.scan, scanTxt: S.scan ? 'Scanning…' : 'Scan all',
@@ -214,7 +215,7 @@ export default class PlaygroundLogic extends React.Component {
         return {
           ...media(d), key: i, t: d.t, type: d.type, y: d.y, f: d.f.toFixed(1), n: n2(i), on,
           bg: on ? '#FCEB3F' : 'transparent', fc: on ? '#E5322B' : '#6E6E69',
-          live: on ? '● On air' : 'Tune in →', lc: on ? '#E5322B' : '#6E6E69',
+          live: on ? '● Playing' : 'Tune in →', lc: on ? '#E5322B' : '#6E6E69',
           onTune: () => { this.tuneTo(d); const el = document.getElementById('radio'); if (el) scrollToSection(el); },
         };
       }),

@@ -63,11 +63,9 @@ export default function PlaygroundMobile({ v }) {
           </div>
         </header>
 
-        <section aria-label="Playground radio" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "8px", padding: `10px ${PAD} 12px` }}>
-          {/* The dial: a tuning window set into the radio's front panel */}
-          <div style={{ flex: "none", padding: "6px", borderRadius: "999px", background: "#FFFFFF", boxShadow: "0 1px 2px rgba(0,0,0,.04), 0 20px 40px -26px rgba(0,0,0,.25)" }}>
-            <Dial v={v} height={76} pad={22} rows={2} small />
-          </div>
+        <section aria-label="Playground radio" style={{ flex: "1", display: "flex", flexDirection: "column", gap: "10px", padding: `12px ${PAD} 12px` }}>
+          {/* The dial: a slim groove under the header, so the visuals stay the focus */}
+          <Dial v={v} small />
 
           {/* The screen */}
           <div style={{ position: "relative", flex: "1", minHeight: "150px", maxHeight: screenMax + "px", borderRadius: "20px", overflow: "hidden", background: "#0B0B0B" }}>
@@ -76,13 +74,10 @@ export default function PlaygroundMobile({ v }) {
             </div>
             <div className="pg-noise" style={{ position: "absolute", inset: "-20%", pointerEvents: "none", opacity: v.noiseOp, transition: "opacity .2s", mixBlendMode: "screen" }}></div>
             <div className="pg-lines" style={{ position: "absolute", inset: "0", pointerEvents: "none", background: "repeating-linear-gradient(180deg, rgba(0,0,0,.18) 0 1px, transparent 1px 4px)", opacity: v.lineOp }}></div>
-            <div style={{ position: "absolute", left: "10px", right: "10px", top: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", pointerEvents: "none" }}>
-              <span aria-live="polite" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", borderRadius: "999px", background: "rgba(255,255,255,.9)", ...LABEL, fontSize: "9.5px", letterSpacing: ".03em", maxWidth: "62%", whiteSpace: "nowrap", overflow: "hidden" }}>
-                <span style={{ flex: "none", width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>
-                <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{v.statusTxt}</span>
-              </span>
-              <span style={{ padding: "7px 12px", borderRadius: "999px", background: "#0B0B0B", color: "#FCEB3F", fontFamily: "'Geist Mono',monospace", fontSize: "12px" }}>{v.freqTxt} MHz</span>
-            </div>
+            <span aria-live="polite" style={{ position: "absolute", left: "10px", top: "10px", display: "flex", alignItems: "center", gap: "8px", padding: "6px 10px", borderRadius: "999px", background: v.locked ? "rgba(11,11,11,.72)" : "rgba(255,255,255,.9)", color: v.locked ? "#FFFFFF" : "#0B0B0B", pointerEvents: "none", fontFamily: "'Geist Mono',monospace", fontSize: "11.5px", transition: "background .25s, color .25s" }}>
+              {!v.locked && <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v.lampC }}></span>}
+              {v.statusTxt}
+            </span>
             {v.locked && (
               <button type="button" onClick={v.openCur} style={{ all: "unset", cursor: "zoom-in", position: "absolute", right: "10px", bottom: "10px", height: "40px", padding: "0 6px 0 16px", borderRadius: "999px", background: "#FCEB3F", color: "#0B0B0B", display: "flex", alignItems: "center", gap: "12px", fontSize: "13px", fontWeight: "500" }}>
                 {"Open full view "}

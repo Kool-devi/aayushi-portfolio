@@ -12,6 +12,7 @@
 .pg-onair { animation: pg-onair 1.2s ease-in-out infinite; }
 
 @media (hover: hover) {
+  .pg-mark:hover > span { background: #0B0B0B !important; height: 20px !important; }
   .pg-h-white:hover { background: #FFFFFF !important; color: #0B0B0B !important; }
   .pg-h-yellow:hover { background: #FCEB3F !important; color: #0B0B0B !important; }
   .pg-h-ink:hover { background: #0B0B0B !important; color: #FFFFFF !important; }
