@@ -148,13 +148,14 @@ export default class MobileLogic extends React.Component {
       atTiles: tiles.map((x, i) => { const master = x.v === 0; return sy ? { ord: x.g * 4 + x.v, t: groups[x.g], k: master ? 'Component' : 'Variant /' + (x.v + 1), bg: master ? '#0B0B0B' : '#FFFFFF', fg: master ? '#FFFFFF' : '#0B0B0B', bd: master ? '#0B0B0B' : '#0B0B0B33', kc: master ? '#FCEB3F' : '#E5322B' } : { ord: mix[i], t: groups[x.g] + ' copy ' + (x.v + 2), k: 'Screen ' + (mix[i] + 12), bg: '#EFEFEC', fg: '#6E6E69', bd: '#EFEFEC', kc: '#6E6E69' }; }),
       atOut: ['A clear AI role in each mode', 'Clear lines between private and shared', 'AI that responds to the moment', 'Consent before anything is shared', 'A proper safety flow', 'A design system ready for handoff'],
       protoBoxRef: (el) => { if (this._pro) { this._pro.disconnect(); this._pro = null; } if (!el) return; const fit = () => { const f = el.querySelector('iframe'); if (f) f.style.transform = 'scale(' + (el.clientWidth / 1440) + ')'; }; fit(); if (window.ResizeObserver) { this._pro = new ResizeObserver(fit); this._pro.observe(el); } },
-      mSeamTop: (this.state.mSeam ?? 52) + '%', mSeamBottom: (100 - (this.state.mSeam ?? 52)) + '%',
+      mSeamTop: 'clamp(30px, ' + (this.state.mSeam ?? 52) + '%, calc(100% - 30px))', /* the handle stays fully inside the section; the reveal itself can reach either edge */ mSeamBottom: (100 - (this.state.mSeam ?? 52)) + '%',
       onMSeamDown: (e) => { e.preventDefault(); this._mDrag = true; },
-      onMSeamMove: (e) => { if (!this._mDrag) return; const r = e.currentTarget.getBoundingClientRect(); const pad = 30 * r.height / e.currentTarget.offsetHeight; /* keep the whole 48px handle inside the section */ this.setState({ mSeam: Math.max(pad, Math.min(r.height - pad, e.clientY - r.top)) / r.height * 100 }); },
+      onMSeamMove: (e) => { if (!this._mDrag) return; const r = e.currentTarget.getBoundingClientRect(); this.setState({ mSeam: Math.max(0, Math.min(r.height, e.clientY - r.top)) / r.height * 100 }); },
       onMSeamUp: () => { this._mDrag = false; },
       // keyboard: ↑ ↓ move the seam, Home/End jump to either end
       mSeamVal: Math.round(this.state.mSeam ?? 52),
-      onMSeamKey: (e) => { const cur = this.state.mSeam ?? 52; const k = { ArrowUp: -5, ArrowLeft: -5, ArrowDown: 5, ArrowRight: 5, PageUp: -20, PageDown: 20 }[e.key]; let n = k != null ? cur + k : e.key === 'Home' ? 0 : e.key === 'End' ? 100 : null; if (n == null) return; e.preventDefault(); this.setState({ mSeam: Math.max(6, Math.min(94, n)) }); },
+      mSeamLineOp: (this.state.mSeam ?? 52) > 97 || (this.state.mSeam ?? 52) < 3 ? 0 : 1, /* at either end the line would cross the ticker / headline */
+      onMSeamKey: (e) => { const cur = this.state.mSeam ?? 52; const k = { ArrowUp: -5, ArrowLeft: -5, ArrowDown: 5, ArrowRight: 5, PageUp: -20, PageDown: 20 }[e.key]; let n = k != null ? cur + k : e.key === 'Home' ? 0 : e.key === 'End' ? 100 : null; if (n == null) return; e.preventDefault(); this.setState({ mSeam: Math.max(0, Math.min(100, n)) }); },
       atLearn: ['Why is AI here?', 'What should it know?', 'What stays private?', 'When should it stop?'].map((t, i) => ({ t, n: n2(i) }))
     };
   }

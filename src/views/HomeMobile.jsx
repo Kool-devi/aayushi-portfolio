@@ -457,7 +457,7 @@ export default function HomeMobile({ v }) {
         {" "}
         <div onPointerDown={v.onMSeamDown} onKeyDown={v.onMSeamKey} tabIndex={0} role="slider" aria-label="Polished or thinking view: drag or use the arrow keys" aria-orientation="vertical" aria-valuemin={0} aria-valuemax={100} aria-valuenow={v.mSeamVal} aria-valuetext={`${v.mSeamVal}% polished`} style={{ position: "absolute", left: "0", right: "0", top: v.mSeamTop, height: "44px", marginTop: "-22px", cursor: "ns-resize", touchAction: "none", display: "flex", alignItems: "center", justifyContent: "center" }}>
           {" "}
-          <span style={{ position: "absolute", left: "0", right: "0", top: "50%", height: "1px", background: "#0B0B0B" }}></span>
+          <span style={{ position: "absolute", left: "0", right: "0", top: "50%", height: "1px", background: "#0B0B0B", opacity: v.mSeamLineOp }}></span>
           {" "}
           <span style={{ position: "relative", width: "48px", height: "48px", borderRadius: "50%", background: "#0B0B0B", color: "#FCEB3F", display: "grid", placeItems: "center", fontSize: "16px" }}>
             ⇅
